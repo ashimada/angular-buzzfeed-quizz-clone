@@ -1,0 +1,20 @@
+<div class="content">
+  <img class="logo" src="logo.png" />
+  <div class="title">{{ title }}</div>
+  @if (!finished) {
+  <div class="question">{{ currentQuestion.question }}</div>
+  <div class="answers">
+    @for(option of currentQuestion.options; track option.id) {
+    <button (click)="registerSelectedOption(option.alias)" class="option">
+      {{ option.name }}
+    </button>
+
+    }
+  </div>
+  } @else {
+  <div class="result">
+    <div>O seu resultado é:</div>
+    <div class="result-answer">{{ result }}</div>
+  </div>
+  }
+</div>
